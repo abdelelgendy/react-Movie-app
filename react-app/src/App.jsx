@@ -69,7 +69,7 @@ const fetchMovies = async (query='') => {
 const loadTrendingMovies = async ()=>{
   try {
     const movies = await getTrendingMovies();
-    setTrendingMovies(movies);
+    setTrendingMovies(Array.isArray(movies) ? movies : []);
   } catch (error) {
     console.log('Error fetching trending movies')
   }

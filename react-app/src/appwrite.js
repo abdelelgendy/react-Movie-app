@@ -48,8 +48,10 @@ export const getTrendingMovies = async ()=>{
             Query.limit(5),
             Query.orderDesc("count")
         ]);
-        return result.documents;
+        return result.documents ?? [];
     } catch (error) {
+        // Appwrite down or paused: show no trending row instead of crashing the page.
         console.log(error);
+        return [];
     }
 }
